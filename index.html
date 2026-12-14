@@ -291,9 +291,9 @@
 </footer>
 
 <script>
-// ------------------------------------------------------------
-// Daten der Himmelskörper (g in m/s², Radius in km, Quelle: NASA)
-// ------------------------------------------------------------
+
+
+
 const planeten = [
   { name: 'Merkur',  g: 3.70,  radius: 2440,   himmel: '#000000', boden: '#7b6f66',
     text: 'Merkur ist der kleinste Planet und der Sonne am nächsten. Er ist viel leichter als die Erde, deshalb ist die Schwerkraft nur etwa ein Drittel so stark.' },
@@ -318,15 +318,15 @@ const planeten = [
   { name: 'Sonne',   g: 274,   radius: 695700, himmel: '#c85a00', boden: '#ff9d1c', theoretisch: true,
     text: 'Nur ein Gedankenexperiment! Die Sonne ist ein Stern aus heißem Gas. Sie ist 333 000-mal so schwer wie die Erde, die Schwerkraft ist 28-mal so stark.' }
 ];
-const ERDE = 2; // Platz der Erde in der Liste
+const ERDE = 2; 
 
 const spurFarben = ['#f28c28', '#cccccc', '#888888', '#ffffff'];
 
-// ------------------------------------------------------------
-// Hilfsfunktionen
-// ------------------------------------------------------------
 
-// rechnet Höhe, Flugzeit und Weite aus
+
+
+
+
 function berechne(planet, v, winkel) {
   const rad = winkel * Math.PI / 180;
   const vx = v * Math.cos(rad);
@@ -340,18 +340,18 @@ function berechne(planet, v, winkel) {
   };
 }
 
-// Zahl mit Komma statt Punkt (bei kleinen Zahlen 3 Nachkommastellen)
+
 function zahl(x) {
   const stellen = x < 0.1 ? 3 : 2;
   return x.toFixed(stellen).replace('.', ',');
 }
 
-// große Zahlen mit Tausender-Punkt, z. B. 40 248 -> 40.248
+
 function grosseZahl(x, stellen) {
   return x.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
 }
 
-// Himmel, Boden und Meter-Linien zeichnen
+
 function zeichneHintergrund(ctx, x0, breite, hoehe, planet, massstab) {
   const bodenY = hoehe - 40;
 
@@ -360,7 +360,7 @@ function zeichneHintergrund(ctx, x0, breite, hoehe, planet, massstab) {
   ctx.fillStyle = planet.boden;
   ctx.fillRect(x0, bodenY, breite, 40);
 
-  // passenden Abstand für die Meter-Linien suchen
+  
   const moeglich = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
   let schritt = 100;
   for (const s of moeglich) {
@@ -387,7 +387,7 @@ function zeichneHintergrund(ctx, x0, breite, hoehe, planet, massstab) {
   ctx.fillText('g = ' + zahl(planet.g) + ' m/s²', x0 + 50, 43);
 }
 
-// Flugbahn bis zur Zeit "bis" zeichnen
+
 function zeichneBahn(ctx, startX, bodenY, planet, r, bis, massstab) {
   ctx.beginPath();
   for (let i = 0; i <= 50; i++) {
@@ -400,20 +400,20 @@ function zeichneBahn(ctx, startX, bodenY, planet, r, bis, massstab) {
   ctx.stroke();
 }
 
-// einfaches Strichmännchen, (x, y) sind die Füße
+
 function zeichneMaennchen(ctx, x, y) {
   ctx.strokeStyle = 'white';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(x, y - 35, 7, 0, 2 * Math.PI); // Kopf
-  ctx.moveTo(x, y - 28); ctx.lineTo(x, y - 12);       // Körper
-  ctx.moveTo(x - 10, y - 22); ctx.lineTo(x + 10, y - 22); // Arme
-  ctx.moveTo(x, y - 12); ctx.lineTo(x - 7, y);        // Bein links
-  ctx.moveTo(x, y - 12); ctx.lineTo(x + 7, y);        // Bein rechts
+  ctx.arc(x, y - 35, 7, 0, 2 * Math.PI); 
+  ctx.moveTo(x, y - 28); ctx.lineTo(x, y - 12);       
+  ctx.moveTo(x - 10, y - 22); ctx.lineTo(x + 10, y - 22); 
+  ctx.moveTo(x, y - 12); ctx.lineTo(x - 7, y);        
+  ctx.moveTo(x, y - 12); ctx.lineTo(x + 7, y);        
   ctx.stroke();
 }
 
-// Maßstab (Pixel pro Meter) so wählen, dass alle Sprünge reinpassen
+
 function berechneMassstab(spruenge, breite, hoehe) {
   let massstab = 150;
   for (const s of spruenge) {
@@ -424,9 +424,9 @@ function berechneMassstab(spruenge, breite, hoehe) {
   return massstab;
 }
 
-// ------------------------------------------------------------
-// Eingabefelder
-// ------------------------------------------------------------
+
+
+
 const planetAuswahl = document.getElementById('planetAuswahl');
 const vRegler = document.getElementById('vRegler');
 const wRegler = document.getElementById('wRegler');
@@ -437,7 +437,7 @@ const vergleichB = document.getElementById('vergleichB');
 const raketeAuswahl = document.getElementById('raketeAuswahl');
 const rvRegler = document.getElementById('rvRegler');
 
-// Auswahllisten füllen
+
 for (let i = 0; i < planeten.length; i++) {
   const option = '<option value="' + i + '">' + planeten[i].name + '</option>';
   planetAuswahl.innerHTML += option;
@@ -447,12 +447,12 @@ for (let i = 0; i < planeten.length; i++) {
 }
 planetAuswahl.value = ERDE;
 vergleichA.value = ERDE;
-vergleichB.value = 8; // Mond
+vergleichB.value = 8; 
 raketeAuswahl.value = ERDE;
 
-// ------------------------------------------------------------
-// Simulator
-// ------------------------------------------------------------
+
+
+
 const simCanvas = document.getElementById('simCanvas');
 const simCtx = simCanvas.getContext('2d');
 let sprungStart = null;
@@ -462,7 +462,7 @@ let alteSpruenge = [];
 function springen() {
   const neu = { planet: planeten[planetAuswahl.value], v: +vRegler.value, winkel: +wRegler.value };
 
-  // vorherigen Sprung als Spur merken (max. 4)
+  
   if (letzterSprung && alteZeigen.checked) {
     const gleich = letzterSprung.planet == neu.planet && letzterSprung.v == neu.v && letzterSprung.winkel == neu.winkel;
     if (!gleich) {
@@ -486,7 +486,7 @@ function simulatorZeichnen() {
 
   zeichneHintergrund(simCtx, 0, W, H, planet, massstab);
 
-  // alte Sprünge als Linien
+  
   if (alteZeigen.checked) {
     for (let i = 0; i < alteSpruenge.length; i++) {
       const s = alteSpruenge[i];
@@ -503,14 +503,14 @@ function simulatorZeichnen() {
 
   const startX = winkel == 90 ? W / 2 : 60;
 
-  // ganze Flugbahn gestrichelt
+  
   simCtx.strokeStyle = 'rgba(255,255,255,0.5)';
   simCtx.lineWidth = 2;
   simCtx.setLineDash([5, 5]);
   zeichneBahn(simCtx, startX, bodenY, planet, r, r.zeit, massstab);
   simCtx.setLineDash([]);
 
-  // aktuelle Zeit im Sprung
+  
   let t = 0;
   if (sprungStart != null) {
     t = (performance.now() - sprungStart) / 1000 * zeitlupe.value;
@@ -528,9 +528,9 @@ function simulatorZeichnen() {
   zeichneMaennchen(simCtx, x, y);
 }
 
-// ------------------------------------------------------------
-// Vergleich
-// ------------------------------------------------------------
+
+
+
 const vergleichCanvas = document.getElementById('vergleichCanvas');
 const vergleichCtx = vergleichCanvas.getContext('2d');
 let vergleichStart = null;
@@ -567,7 +567,7 @@ function vergleichZeichnen() {
     zeichneMaennchen(vergleichCtx, x, y);
   }
 
-  // Trennlinie in der Mitte
+  
   vergleichCtx.strokeStyle = 'white';
   vergleichCtx.lineWidth = 2;
   vergleichCtx.beginPath();
@@ -576,22 +576,22 @@ function vergleichZeichnen() {
   vergleichCtx.stroke();
 }
 
-// ------------------------------------------------------------
-// Rakete und Fluchtgeschwindigkeit
-// ------------------------------------------------------------
+
+
+
 const raketeCanvas = document.getElementById('raketeCanvas');
 const raketeCtx = raketeCanvas.getContext('2d');
-const SPIELZEIT = 7;   // so viele Sekunden dauert die Animation
-const MAX_RADIEN = 10; // so weit (in Planet-Radien) zeigt das Bild höchstens
+const SPIELZEIT = 7;   
+const MAX_RADIEN = 10; 
 let flug = null;
 let flugStart = null;
 
-// Fluchtgeschwindigkeit in m/s: v = Wurzel(2 · g · R)
+
 function fluchtgeschwindigkeit(p) {
   return Math.sqrt(2 * p.g * p.radius * 1000);
 }
 
-// feste Sterne für den Hintergrund
+
 const sterne = [];
 let zufall = 7;
 for (let i = 0; i < 150; i++) {
@@ -602,16 +602,16 @@ for (let i = 0; i < 150; i++) {
   sterne.push([x, y, (i % 5 == 0) ? 2 : 1]);
 }
 
-// Schieberegler passend zum Himmelskörper einstellen (bis 130 % der Fluchtgeschwindigkeit)
+
 function raketenReglerEinstellen(anteil) {
-  const ve = fluchtgeschwindigkeit(planeten[raketeAuswahl.value]) / 1000; // km/s
+  const ve = fluchtgeschwindigkeit(planeten[raketeAuswahl.value]) / 1000; 
   rvRegler.min = (ve * 0.02).toFixed(4);
   rvRegler.max = (ve * 1.3).toFixed(4);
   rvRegler.step = (ve / 500).toFixed(5);
   rvRegler.value = (ve * anteil).toFixed(4);
 }
 
-// Flug Schritt für Schritt ausrechnen. Die Schwerkraft wird weiter oben schwächer: g · R² / r²
+
 function berechneFlug(planet, v) {
   const R = planet.radius * 1000;
   const GM = planet.g * R * R;
@@ -628,7 +628,7 @@ function berechneFlug(planet, v) {
 
   for (let i = 0; i < 300000; i++) {
     const dt = dtGrund * Math.pow(r / R, 1.5);
-    // Runge-Kutta-Verfahren (genaue Schritte)
+    
     const k1r = vel,                 k1v = beschl(r);
     const k2r = vel + k1v * dt / 2,  k2v = beschl(r + k1r * dt / 2);
     const k3r = vel + k2v * dt / 2,  k3v = beschl(r + k2r * dt / 2);
@@ -636,21 +636,21 @@ function berechneFlug(planet, v) {
     const rNeu = r + dt / 6 * (k1r + 2 * k2r + 2 * k3r + k4r);
     const vNeu = vel + dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v);
 
-    if (rNeu <= R) { // gelandet
+    if (rNeu <= R) { 
       const anteil = (r - R) / (r - rNeu);
       punkte.push({ t: t + dt * anteil, h: 0, v: vel + (vNeu - vel) * anteil });
       break;
     }
     r = rNeu; vel = vNeu; t += dt;
     punkte.push({ t: t, h: r - R, v: vel });
-    if (r - R >= achse) break; // oben aus dem Bild
+    if (r - R >= achse) break; 
   }
 
   return { planet: planet, v: v, ve: ve, R: R, hmax: hmax, achse: achse,
            punkte: punkte, ende: punkte[punkte.length - 1].t };
 }
 
-// Punkt zur Zeit t suchen (halbieren, damit es schnell geht)
+
 function punktBei(t) {
   const p = flug.punkte;
   let lo = 0, hi = p.length - 1;
@@ -675,7 +675,7 @@ function kmText(m) {
   return grosseZahl(km, 0) + ' km';
 }
 
-// schöner Abstand für die km-Linien
+
 function linienAbstand(km, pixelProKm) {
   let schritt = Math.pow(10, Math.floor(Math.log10(km || 1)) - 2);
   for (let i = 0; i < 40; i++) {
@@ -688,7 +688,7 @@ function linienAbstand(km, pixelProKm) {
 }
 
 function zeichneRakete(ctx, x, y, mitFlamme) {
-  // (x, y) ist das untere Ende der Rakete
+  
   if (mitFlamme) {
     ctx.fillStyle = '#f28c28';
     ctx.beginPath();
@@ -699,12 +699,12 @@ function zeichneRakete(ctx, x, y, mitFlamme) {
   }
   ctx.fillStyle = 'white';
   ctx.fillRect(x - 5, y - 24, 10, 24);
-  ctx.beginPath();          // Spitze
+  ctx.beginPath();          
   ctx.moveTo(x - 5, y - 24);
   ctx.lineTo(x + 5, y - 24);
   ctx.lineTo(x, y - 36);
   ctx.fill();
-  ctx.fillStyle = '#f28c28'; // Flügel
+  ctx.fillStyle = '#f28c28'; 
   ctx.beginPath();
   ctx.moveTo(x - 5, y - 8); ctx.lineTo(x - 11, y); ctx.lineTo(x - 5, y);
   ctx.moveTo(x + 5, y - 8); ctx.lineTo(x + 11, y); ctx.lineTo(x + 5, y);
@@ -717,15 +717,15 @@ function raketeZeichnen() {
   const bodenY = H - 40;
   const mitteX = W / 2;
   const f = flug;
-  const massstab = (bodenY - 60) / f.achse; // Pixel pro Meter
+  const massstab = (bodenY - 60) / f.achse; 
 
-  // Weltall
+  
   ctx.fillStyle = 'black';
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'white';
   for (const s of sterne) ctx.fillRect(s[0], s[1], s[2], s[2]);
 
-  // Planet: ein Kreis, der unten aus dem Bild ragt
+  
   const rPixel = f.R * massstab;
   ctx.fillStyle = f.planet.boden;
   if (rPixel > 100000) {
@@ -736,7 +736,7 @@ function raketeZeichnen() {
     ctx.fill();
   }
 
-  // km-Linien
+  
   const schritt = linienAbstand(f.achse / 1000, massstab * 1000);
   ctx.strokeStyle = 'rgba(255,255,255,0.2)';
   ctx.fillStyle = 'white';
@@ -751,7 +751,7 @@ function raketeZeichnen() {
     ctx.fillText(kmText(i * schritt * 1000), 4, y + 4);
   }
 
-  // höchster Punkt (nur wenn die Rakete zurückfällt)
+  
   if (f.hmax < f.achse) {
     const y = bodenY - f.hmax * massstab;
     ctx.strokeStyle = 'white';
@@ -764,14 +764,14 @@ function raketeZeichnen() {
     ctx.fillText('höchster Punkt', mitteX + 20, y - 6);
   }
 
-  // Beschriftung
+  
   ctx.fillStyle = 'white';
   ctx.font = 'bold 16px Arial';
   ctx.fillText(f.planet.name, W - 260, 25);
   ctx.font = '13px Arial';
   ctx.fillText('Fluchtgeschwindigkeit: ' + grosseZahl(f.ve / 1000, 2) + ' km/s', W - 260, 43);
 
-  // aktuelle Position
+  
   let p = { t: 0, h: 0, v: f.v };
   let fertig = false;
   if (flugStart != null) {
@@ -779,7 +779,7 @@ function raketeZeichnen() {
     p = punktBei(anteil * f.ende);
     fertig = anteil >= 1;
 
-    // Spur
+    
     let hoechste = 0;
     for (const q of f.punkte) { if (q.t > p.t) break; if (q.h > hoechste) hoechste = q.h; }
     ctx.strokeStyle = 'rgba(242,140,40,0.7)';
@@ -794,7 +794,7 @@ function raketeZeichnen() {
   const flamme = flugStart != null && p.t < f.ende * 0.03 && p.v > 0;
   zeichneRakete(ctx, mitteX, yRakete, flamme);
 
-  // Werte unter dem Bild
+  
   const r = f.R + p.h;
   const gDort = f.planet.g * (f.R / r) * (f.R / r);
   document.getElementById('raketeWerte').innerHTML =
@@ -825,16 +825,16 @@ function raketeAktualisieren() {
   const planet = planeten[raketeAuswahl.value];
   const ve = fluchtgeschwindigkeit(planet);
   let v = +rvRegler.value * 1000;
-  if (Math.abs(v - ve) < ve * 0.002) v = ve; // Regler rundet ein bisschen, dann genau die Fluchtgeschwindigkeit nehmen
+  if (Math.abs(v - ve) < ve * 0.002) v = ve; 
   document.getElementById('rvText').textContent =
     grosseZahl(v / 1000, 2) + ' km/s (' + Math.round(v / ve * 100) + ' % der Fluchtgeschwindigkeit)';
   flug = berechneFlug(planet, v);
   flugStart = null;
 }
 
-// ------------------------------------------------------------
-// Texte und Tabellen aktualisieren
-// ------------------------------------------------------------
+
+
+
 function aktualisieren() {
   const v = +vRegler.value, winkel = +wRegler.value;
   const planet = planeten[planetAuswahl.value];
@@ -844,7 +844,7 @@ function aktualisieren() {
   document.getElementById('wText').textContent = winkel + '°';
   for (const el of document.querySelectorAll('.vAnzeige')) el.textContent = zahl(v) + ' m/s';
 
-  // Ergebnis Simulator
+  
   let text = 'Schwerkraft: <b>' + zahl(planet.g) + ' m/s²</b> (' + Math.round(planet.g / 9.81 * 100) + ' % der Erde)'
     + ' &nbsp;|&nbsp; Sprunghöhe: <b>' + zahl(r.hoehe) + ' m</b>'
     + ' &nbsp;|&nbsp; Zeit in der Luft: <b>' + zahl(r.zeit) + ' s</b>';
@@ -853,7 +853,7 @@ function aktualisieren() {
   document.getElementById('simErgebnis').innerHTML = text;
   document.getElementById('planetInfo').textContent = planet.text;
 
-  // Vergleichstabelle
+  
   const a = planeten[vergleichA.value], b = planeten[vergleichB.value];
   const ra = berechne(a, v, winkel), rb = berechne(b, v, winkel);
   document.getElementById('nameA').textContent = a.name;
@@ -873,7 +873,7 @@ function aktualisieren() {
       + ' und ist auch ' + zahl(faktor) + '-mal so lange in der Luft.';
   }
 
-  // Übersicht über alle Himmelskörper
+  
   let tabelle = '';
   for (const p of planeten) {
     const rp = berechne(p, v, 90);
@@ -883,7 +883,7 @@ function aktualisieren() {
   document.getElementById('uebersicht').innerHTML = tabelle;
 }
 
-// Tabelle mit den Fluchtgeschwindigkeiten (ändert sich nicht)
+
 function fluchtTabelleFuellen() {
   const veErde = fluchtgeschwindigkeit(planeten[ERDE]);
   let tabelle = '';
@@ -896,9 +896,9 @@ function fluchtTabelleFuellen() {
   document.getElementById('fluchtTabelle').innerHTML = tabelle;
 }
 
-// ------------------------------------------------------------
-// Events
-// ------------------------------------------------------------
+
+
+
 document.getElementById('springen').onclick = springen;
 document.getElementById('beideSpringen').onclick = function () { vergleichStart = performance.now(); };
 
@@ -917,7 +917,7 @@ raketeAuswahl.onchange = function () {
 };
 rvRegler.oninput = raketeAktualisieren;
 
-// Animation: jedes Bild neu zeichnen
+
 function animation() {
   simulatorZeichnen();
   vergleichZeichnen();
